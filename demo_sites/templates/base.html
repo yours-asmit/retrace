@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Demo{% endblock %}</title><link rel="stylesheet" href="/static/sites.css">
+<link rel="icon" href="data:,"></head>
+<body class="{% block site %}{% endblock %}{% if moved %} moved{% endif %}{% if renamed %} renamed{% endif %}">
+<header><strong class="brand">{% block brand %}{% endblock %}</strong>{% if not moved %}<nav aria-label="Main">{% block nav %}{% endblock %}</nav>{% endif %}</header>
+<main>
+{% if flash %}<p class="flash {{ flash.kind }}" role="{{ flash.kind }}">{{ flash.text }}</p>{% endif %}
+{% block main %}{% endblock %}
+</main>
+{% if moved %}<footer class="dock"><nav aria-label="Main">{{ self.nav() }}</nav></footer>{% endif %}
+{% if added %}
+<dialog id="announce" aria-label="Announcement"><h2>We have a new look</h2><p>A few things have moved. Everything still works.</p>
+<button type="button" onclick="sessionStorage.seen=1;this.closest('dialog').close()">Got it</button></dialog>
+<dialog id="confirm" aria-label="Confirm"><h2>Are you sure?</h2><p>Please confirm this change.</p>
+<button type="button" id="confirm-yes">Yes, continue</button><button type="button" onclick="this.closest('dialog').close()">Go back</button></dialog>
+<script>
+if(!sessionStorage.seen) document.getElementById('announce').showModal();
+let pending=null;const dlg=document.getElementById('confirm');
+document.querySelectorAll('form[data-confirm]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();pending=f;dlg.showModal()}));
+document.getElementById('confirm-yes').onclick=()=>{if(pending)HTMLFormElement.prototype.submit.call(pending)};
+</script>{% endif %}
+</body></html>
