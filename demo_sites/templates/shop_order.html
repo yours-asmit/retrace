@@ -1,0 +1,3 @@
+{% extends "shop_base.html" %}
+{% block main %}<h1>Thank you, {{ order.name }}</h1><p>Order {{ order.id }} goes to {{ order.address }} by {{ order.shipping|lower }} delivery.</p>
+<ul>{% for i in order['items'] %}<li>{{ i.qty }} × {{ i.product }}</li>{% endfor %}</ul>{% endblock %}

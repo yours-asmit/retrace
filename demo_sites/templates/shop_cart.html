@@ -1,0 +1,8 @@
+{% extends "shop_base.html" %}
+{% block main %}<h1>{{ L('shop.cart') }}</h1>
+{% macro coupon() %}<form method="post" action="/shop/cart/coupon"><label for="{{ I('shop.coupon') }}">{{ L('shop.coupon') }}</label><input id="{{ I('shop.coupon') }}" name="code"><button class="quiet" id="{{ I('shop.coupon_btn') }}">{{ L('shop.coupon_btn') }}</button></form>{% endmacro %}
+{% if moved %}{{ coupon() }}{% endif %}
+<table><thead><tr><th>Item</th><th>Count</th><th>Each</th></tr></thead><tbody>{% for l in data.cart %}<tr><td>{{ l.product }}</td><td>{{ l.qty }}</td><td>${{ '%.2f'|format(l.price) }}</td></tr>{% else %}<tr><td colspan="3">Empty for now</td></tr>{% endfor %}</tbody></table>
+<p class="total">Total ${{ '%.2f'|format(total) }}{% if data.coupon %} with {{ data.coupon }}{% endif %}</p>
+{% if not moved %}{{ coupon() }}{% endif %}
+<a class="button" id="{{ I('shop.checkout') }}" href="/shop/checkout">{{ L('shop.checkout') }}</a>{% endblock %}

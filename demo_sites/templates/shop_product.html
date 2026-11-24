@@ -1,0 +1,14 @@
+{% extends "shop_base.html" %}
+{% block main %}<h1>{{ p.name }}</h1><div class="product"><div class="pic big p{{ p.id }}"></div><div>
+<p>{{ p.blurb }}</p><dl>{% if added %}<dt>Member {{ L('shop.price')|lower }}</dt><dd>${{ '%.2f'|format(p.price*0.9) }}</dd>{% endif %}
+<dt>{{ L('shop.price') }}</dt><dd{% if not renamed %} id="price"{% endif %}>${{ '%.2f'|format(p.price) }}</dd></dl>
+{% macro wish() %}<form method="post" action="/shop/product/{{ p.id }}/wish"><button class="quiet" id="{{ I('shop.wish') }}">{{ L('shop.wish') }}</button></form>{% endmacro %}
+{% if moved %}{{ wish() }}{% endif %}
+<form method="post" action="/shop/product/{{ p.id }}/add"><label for="{{ I('shop.qty') }}">{{ L('shop.qty') }}</label>
+<input id="{{ I('shop.qty') }}" name="qty" type="number" value="1" min="1" max="20">{% if added %}<button type="button" class="quiet">Add gift wrap</button>{% endif %}
+<button id="{{ I('shop.add') }}">{{ L('shop.add') }}</button></form>{% if not moved %}{{ wish() }}{% endif %}</div></div>
+<section><h2>Reviews</h2>{% for r in data.reviews if r.product == p.name %}<blockquote>{{ r.rating }}/5 — {{ r.text }}</blockquote>{% endfor %}
+<form class="stack" method="post" action="/shop/product/{{ p.id }}/review" {% if added %}data-confirm{% endif %}>
+<label for="{{ I('shop.rating') }}">{{ L('shop.rating') }}</label><select id="{{ I('shop.rating') }}" name="rating">{% for n in range(5,0,-1) %}<option>{{ n }}</option>{% endfor %}</select>
+<label for="{{ I('shop.review') }}">{{ L('shop.review') }}</label><textarea id="{{ I('shop.review') }}" name="review"></textarea>
+<button id="{{ I('shop.review_btn') }}">{{ L('shop.review_btn') }}</button></form></section>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "shop_base.html" %}
+{% block main %}<h1>Delivery</h1><form class="stack" method="post" action="/shop/checkout" {% if added %}data-confirm{% endif %}>
+{% macro ship() %}<label for="{{ I('shop.shipping') }}">{{ L('shop.shipping') }}</label><select id="{{ I('shop.shipping') }}" name="shipping">{% for s in shipping %}<option>{{ s }}</option>{% endfor %}</select>{% endmacro %}
+{% if moved %}{{ ship() }}{% endif %}
+<label for="{{ I('shop.name') }}">{{ L('shop.name') }}</label><input id="{{ I('shop.name') }}" name="name">
+<label for="{{ I('shop.address') }}">{{ L('shop.address') }}</label><input id="{{ I('shop.address') }}" name="address">
+{% if not moved %}{{ ship() }}{% endif %}
+{% if added %}<button type="button" class="quiet">Save for later</button>{% endif %}<button id="{{ I('shop.place') }}">{{ L('shop.place') }}</button></form>{% endblock %}

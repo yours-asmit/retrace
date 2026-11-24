@@ -1,0 +1,13 @@
+{% extends "shop_base.html" %}
+{% block main %}<h1>Things that last</h1>
+{% macro news() %}<section class="news"><h2>Letters from the workshop</h2><form method="post" action="/shop/subscribe" {% if added %}data-confirm{% endif %}>
+<label for="{{ I('shop.news') }}">{{ L('shop.news') }}</label><input id="{{ I('shop.news') }}" name="email" type="email">
+<button id="{{ I('shop.news_btn') }}">{{ L('shop.news_btn') }}</button></form></section>{% endmacro %}
+{% if moved %}{{ news() }}{% endif %}
+<form class="search" method="get" action="/shop"><label for="{{ I('shop.search') }}">{{ L('shop.search') }}</label>
+<input id="{{ I('shop.search') }}" name="q" value="{{ q }}"><button id="{{ I('shop.search_btn') }}">{{ L('shop.search_btn') }}</button></form>
+<div class="grid">
+{% if added %}<article class="card promo"><div class="pic p7"></div><h3><a href="/shop/product/6">Editor's pick</a></h3><p>Steel Bottle, back in stock.</p></article>{% endif %}
+{% for p in (products|reverse if moved else products) %}<article class="card"><div class="pic p{{ p.id }}"></div><h3><a href="/shop/product/{{ p.id }}">{{ p.name }}</a></h3><p>{{ p.blurb }}</p></article>{% else %}<p>Nothing matches.</p>{% endfor %}
+</div>
+{% if not moved %}{{ news() }}{% endif %}{% endblock %}
