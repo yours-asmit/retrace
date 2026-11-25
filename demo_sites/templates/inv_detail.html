@@ -1,0 +1,11 @@
+{% extends "inv_base.html" %}
+{% block main %}<h1>{{ inv.id }}</h1>
+<dl class="facts"><dt>Client</dt><dd>{{ inv.client }}</dd><dt>Amount</dt><dd>${{ '{:,.2f}'.format(inv.amount) }}</dd><dt>Due</dt><dd>{{ inv.due }}</dd><dt>Status</dt><dd><span class="pill {{ inv.status|lower }}">{{ inv.status }}</span></dd></dl>
+<div class="actions"><form method="post" action="/invoices/{{ inv.id }}/paid"><button id="{{ I('inv.paid') }}">{{ L('inv.paid') }}</button></form>
+<form method="post" action="/invoices/{{ inv.id }}/remind" {% if added %}data-confirm{% endif %}><button class="quiet" id="{{ I('inv.remind') }}">{{ L('inv.remind') }}</button></form>
+<a class="button quiet" id="{{ I('inv.download') }}" href="/invoices/{{ inv.id }}/csv" download>{{ L('inv.download') }}</a></div>
+{% macro extra() %}
+<form class="stack" method="post" action="/invoices/{{ inv.id }}/void" {% if added %}data-confirm{% endif %}><label for="{{ I('inv.reason') }}">{{ L('inv.reason') }}</label><input id="{{ I('inv.reason') }}" name="reason"><button class="danger" id="{{ I('inv.void') }}">{{ L('inv.void') }}</button></form>{% endmacro %}
+<section><h2>Activity</h2>{% for n in notes %}<blockquote>{{ n.text }}</blockquote>{% endfor %}
+<form class="stack" method="post" action="/invoices/{{ inv.id }}/note"><label for="{{ I('inv.note') }}">{{ L('inv.note') }}</label><textarea id="{{ I('inv.note') }}" name="note"></textarea><button class="quiet" id="{{ I('inv.note_btn') }}">{{ L('inv.note_btn') }}</button></form></section>
+{% if moved %}<details><summary>More actions</summary>{{ extra() }}</details>{% else %}<section><h2>Close out</h2>{{ extra() }}</section>{% endif %}{% endblock %}

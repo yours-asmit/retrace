@@ -1,0 +1,8 @@
+{% extends "inv_base.html" %}
+{% block main %}<h1>{{ L('inv.new') }}</h1><form class="stack" method="post" action="/invoices/new" {% if added %}data-confirm{% endif %}>
+{% macro due() %}<label for="{{ I('inv.due') }}">{{ L('inv.due') }}</label><input id="{{ I('inv.due') }}" name="due" type="date">{% endmacro %}
+{% if moved %}{{ due() }}{% endif %}
+<label for="{{ I('inv.client') }}">{{ L('inv.client') }}</label><input id="{{ I('inv.client') }}" name="client">
+<label for="{{ I('inv.amount') }}">{{ L('inv.amount') }}</label><input id="{{ I('inv.amount') }}" name="amount" inputmode="decimal">
+{% if not moved %}{{ due() }}{% endif %}
+{% if added %}<button type="button" class="quiet">Save as draft</button>{% endif %}<button id="{{ I('inv.create') }}">{{ L('inv.create') }}</button></form>{% endblock %}
