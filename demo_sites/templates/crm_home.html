@@ -1,0 +1,5 @@
+{% extends "crm_base.html" %}
+{% block main %}<h1>{{ L('crm.home') }}</h1>
+<form class="search" method="get" action="/crm"><label for="{{ I('crm.search') }}">{{ L('crm.search') }}</label><input id="{{ I('crm.search') }}" name="q" value="{{ q }}"><button id="{{ I('crm.search_btn') }}">{{ L('crm.search_btn') }}</button></form>
+<ul class="people">{% if added %}<li><a href="/crm/14">Suggested: follow up with a past customer</a></li>{% endif %}
+{% for c in (contacts|reverse if moved else contacts) %}<li><a href="/crm/{{ c.id }}">{{ c.name }}</a><span>{{ c.company }}</span><span class="pill {{ c.stage|lower }}">{{ c.stage }}</span></li>{% else %}<li>Nobody matches.</li>{% endfor %}</ul>{% endblock %}

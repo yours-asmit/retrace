@@ -1,0 +1,7 @@
+{% extends "crm_base.html" %}
+{% block main %}<h1>{{ L('crm.new') }}</h1><form class="stack" method="post" action="/crm/new" {% if added %}data-confirm{% endif %}>
+{% macro company() %}<label for="{{ I('crm.company') }}">{{ L('crm.company') }}</label><input id="{{ I('crm.company') }}" name="company">{% endmacro %}
+{% if moved %}{{ company() }}{% endif %}
+<label for="{{ I('crm.name') }}">{{ L('crm.name') }}</label><input id="{{ I('crm.name') }}" name="name">
+<label for="{{ I('crm.email') }}">{{ L('crm.email') }}</label><input id="{{ I('crm.email') }}" name="email">
+{% if not moved %}{{ company() }}{% endif %}<button id="{{ I('crm.create') }}">{{ L('crm.create') }}</button></form>{% endblock %}
