@@ -1,0 +1,12 @@
+{% extends "app_layout.html" %}{% import "macros.html" as m %}{% block title %}Script · Retrace{% endblock %}
+{% block main %}
+<h1 class="task">{{ script.template }}</h1><p class="sub">Version {{ script.version }}, starts at {{ script.start_url }}{% if script.learned_with == 'stub' %}, recorded with the stub{% endif %}</p>
+<div class="two"><section><h2>Steps</h2><ol class="roll">{% for s in script.steps %}<li class="{{ 'repaired' if s.origin == 'repair' }}"><details><summary><b>{{ s.intent }}</b>{% if s.value %}<span>{{ s.value }}</span>{% endif %}{% if s.optional %}<em>only if needed</em>{% elif s.origin == 'repair' %}<em>repaired</em>{% endif %}</summary>
+<dl><dt>Action</dt><dd>{{ s.action }}</dd>{% for t in s.targets %}<dt>{{ 'Finds' if loop.first else 'or' }}</dt><dd>{{ t.role }} “{{ t.name }}”{% if t.context %} in “{{ t.context.key }}”{% endif %}{% if t.id %}, id {{ t.id }}{% endif %}</dd>{% endfor %}
+{% for e in s.expect %}<dt>{{ 'Expects' if loop.first else 'or' }}</dt><dd>{{ e.path or '/' }}{% if e.dialog %}, dialog open{% endif %}{% if e.status %}, {{ 'a confirmation' if e.status.kind == 'status' else 'an error' }}{% if e.status.has %} mentioning {{ e.status.has|join(', ') }}{% endif %}{% endif %}</dd>{% endfor %}</dl></details></li>{% endfor %}</ol></section>
+<section><div class="panel"><h2>Replay</h2><form id="replay">{% for n in names %}<label class="cap" for="in-{{ n }}">{{ n }}</label><input id="in-{{ n }}" name="{{ n }}" value="{{ task.inputs[1].get(n, '') if task }}" required>{% endfor %}
+{% if task %}{{ m.changes() }}{% endif %}<label class="check"><input type="checkbox" id="repair" checked>Let the LLM repair broken steps</label><div class="row"><button class="go">Replay</button><button type="button" class="plain" id="delete">Delete script</button></div></form><p class="error" role="alert" hidden></p></div>
+<h2>Versions</h2><ol class="versions">{% for v in versions %}<li><b>Version {{ v.version }}</b> {{ v.reason }}<small>{{ v.created|ago }}</small></li>{% endfor %}</ol></section></div>
+{% if runs %}<section><h2>Runs</h2>{{ m.runs_table(runs) }}</section>{% endif %}
+{% endblock %}
+{% block scripts %}<script>window.SCRIPT={{ {'id':script.id,'template':script.template,'url':script.start_url}|tojson }};window.TASK_ID={{ (task.id if task else none)|tojson }}</script><script src="/static/app.js"></script><script>scriptPage()</script>{% endblock %}

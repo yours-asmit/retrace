@@ -1,0 +1,6 @@
+{% extends "layout.html" %}{% block head %}<link rel="stylesheet" href="/static/app.css">{% endblock %}{% block body %}app{% endblock %}
+{% block content %}
+{% if provider.stub %}<p class="notice"><strong>Demo mode.</strong> {% if public %}A{% else %}No API key is set, so a{% endif %} scripted stub stands in for the LLM. The browser runs, scripts and replays are real. Only the 20 built-in tasks work, and no cost is measured.{% if public %} Only you can see your runs, and they are deleted within about a day.{% endif %}</p>
+{% elif not provider.ready %}<p class="notice bad"><strong>The LLM is not ready.</strong> {{ provider.problem }} Saved scripts still replay.</p>
+{% else %}<p class="notice ok">Using {{ provider.model }}. ${{ '%.4f'|format(provider.spent) }} of the ${{ '%.2f'|format(provider.cap) }} cap spent.</p>{% endif %}
+<main class="wrap">{% block main %}{% endblock %}</main>{% endblock %}

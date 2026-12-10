@@ -1,0 +1,9 @@
+{% extends "app_layout.html" %}{% block title %}Benchmark · Retrace{% endblock %}
+{% block main %}<h1>Benchmark</h1>
+{% if report %}<p class="sub">{{ report.model }}, {{ report.tasks }} tasks, {{ report.runs_per_task }} runs each, {{ report.date }}. Cost includes the first run and all repairs.</p>
+<div class="scroll"><table><thead><tr><th></th><th class="n">Correct</th><th class="n">Finished but wrong</th><th class="n">Stopped</th><th class="n">Correct on changed pages</th><th class="n">Cost per run</th><th class="n">Mean time</th></tr></thead><tbody>{% for a in report.summary.values() %}<tr><td><b>{{ a.name }}</b></td><td class="n">{{ a.correct }}/{{ a.runs }}</td><td class="n">{{ a.wrong }}</td><td class="n">{{ a.stopped }}</td><td class="n">{{ a.changed_correct }}/{{ a.changed_runs }}</td><td class="n">${{ '%.4f'|format(a.cost_per_run) }}</td><td class="n">{{ '%.2f s'|format(a.seconds_mean) }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="pending"><b>Pending.</b> The full benchmark has not been run with a real model yet, so there are no results to show.</p>{% endif %}
+<h2>How it works</h2><ul class="plainlist"><li>20 tasks on the three demo sites, each run 10 times: 4 on the original page, then 2 each with renamed, moved and added elements.</li>
+<li>Three arms: the agent alone, replay with no repair, and replay with repair. All are charged for the first learning run, and repairs count towards cost.</li>
+<li>A run is correct only if the site's whole data set matches what the task should have produced. Finishing with the wrong result is counted separately from stopping with an error.</li></ul>
+<h2>Run it</h2><pre>./retrace.sh bench</pre><p class="hint">With an API key this makes paid calls, up to the cap in .env. Without one it runs on the stub, and stub results never appear on this page.</p>{% endblock %}

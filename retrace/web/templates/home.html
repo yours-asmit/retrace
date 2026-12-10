@@ -1,0 +1,21 @@
+{% extends "app_layout.html" %}{% import "macros.html" as m %}{% block title %}Tasks · Retrace{% endblock %}
+{% block main %}
+<div class="two">
+<section class="panel"><h1>Run a task</h1>
+{% if not public %}<div class="tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="builtin" id="tab-builtin">Built-in tasks</button><button role="tab" aria-selected="false" aria-controls="own" id="tab-own">Your own task</button></div>{% endif %}
+<form id="builtin" {% if not public %}role="tabpanel" aria-labelledby="tab-builtin"{% endif %}>
+<label for="task">Task</label><select id="task">{% for site, name in [('shop','Shop'),('invoices','Invoices'),('crm','CRM')] %}<optgroup label="{{ name }}">{% for t in tasks if t.site == site %}<option value="{{ t.id }}">{{ t.template }}</option>{% endfor %}</optgroup>{% endfor %}</select>
+<div class="inputs"></div>{{ m.changes() }}
+<div class="row"><button class="go">Learn it</button><span class="hint"></span></div></form>
+{% if not public %}<form id="own" role="tabpanel" aria-labelledby="tab-own" hidden>
+<label for="url">Starting page</label><input id="url" type="url" placeholder="https://example.com" required>
+<label for="text">What should it do?</label><textarea id="text" rows="3" placeholder="Download the invoice for {month}" required></textarea>
+<p class="hint">Put anything that changes between runs in {braces}. Each one becomes an input.</p><div class="inputs"></div>
+{% if provider.stub %}<p class="hint"><strong>This needs an API key.</strong> The stub only knows the built-in tasks.</p>{% endif %}
+<div class="row"><button class="go">Run task</button></div></form>{% endif %}
+<p class="error" role="alert" hidden></p></section>
+<section><h2>Saved scripts</h2>{% if scripts %}<ul class="scripts">{% for s in scripts %}<li><a href="/app/scripts/{{ s.id }}"><span class="mini" aria-hidden="true">{% for x in s.steps[:10] %}<i class="{{ 'patch' if x.origin == 'repair' }}"></i>{% endfor %}</span><b>{{ s.template }}</b><small>{{ s.steps|length }} steps, version {{ s.version }}, updated {{ s.updated|ago }}</small></a></li>{% endfor %}</ul>
+{% else %}<p class="empty">Nothing saved yet. Run a task once and its script appears here, ready to replay.</p>{% endif %}</section></div>
+{% if runs %}<section><h2>Recent runs</h2>{{ m.runs_table(runs) }}</section>{% endif %}
+{% endblock %}
+{% block scripts %}<script>window.TASKS={{ tasks|tojson }}</script><script src="/static/app.js"></script><script>home()</script>{% endblock %}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Retrace{% endblock %}</title>
+<meta name="description" content="Teach a browser task once with an LLM, then replay it without one.">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/base.css">{% block head %}{% endblock %}</head>
+<body class="{% block body %}{% endblock %}">
+<header class="bar"><a class="logo" href="/"><svg viewBox="0 0 32 20" aria-hidden="true"><rect width="32" height="20" rx="3"/><circle cx="7" cy="6" r="2.2"/><circle cx="16" cy="14" r="2.2"/><circle cx="25" cy="6" r="2.2"/><circle cx="16" cy="6" r="2.2"/></svg>Retrace</a>
+<nav aria-label="Main">{% block nav %}<a href="/app">Tasks</a><a href="/app/benchmark">Benchmark</a><a href="{{ demo_url }}" target="_blank" rel="noopener">Demo sites</a>{% endblock %}</nav></header>
+{% block content %}{% endblock %}
+{% block scripts %}{% endblock %}
+</body></html>

@@ -1,0 +1,10 @@
+{% macro result(r) %}{% if r.status == 'running' %}<span class="tag">Running</span>{% elif r.status == 'failed' %}<span class="tag bad">Stopped</span>{% elif r.verdict == 'wrong' %}<span class="tag bad">Wrong result</span>{% elif r.verdict == 'correct' %}<span class="tag ok">Correct</span>{% else %}<span class="tag ok">Finished</span>{% endif %}{% endmacro %}
+{% macro cost(r) %}{% if r.llm_calls == 0 %}$0{% elif r.provider == 'stub' %}<span title="The stub has no real cost">stub</span>{% else %}${{ '%.4f'|format(r.cost) }}{% endif %}{% endmacro %}
+{% macro runs_table(runs) %}<div class="scroll runs"><table><thead><tr><th>Run</th><th>Type</th><th>Page</th><th>Result</th><th class="n">Time</th><th class="n">LLM calls</th><th class="n">Cost</th></tr></thead><tbody>
+{% for r in runs %}<tr><td><a href="/app/runs/{{ r.id }}">{{ r.template|fill(r.inputs) }}</a><small>{{ r.started|ago }}</small></td>
+<td>{{ 'Learn' if r.kind == 'learn' else 'Replay' if r.kind else '' }}{% if r.repairs %}<small>{{ r.repairs }} repair{{ 's' if r.repairs > 1 }}</small>{% endif %}</td>
+<td>{{ {'rename':'Renamed','move':'Moved','add':'Added to'}[r.changes[0]] if r.changes and r.changes|length == 1 else 'Several changes' if r.changes else 'Original' }}</td>
+<td>{{ result(r) }}</td><td class="n">{{ '%.2f s'|format(r.seconds) if r.seconds is not none }}</td><td class="n">{{ r.llm_calls }}</td><td class="n">{{ cost(r) }}</td></tr>{% endfor %}</tbody></table></div>{% endmacro %}
+{% macro changes(selected=()) %}<fieldset class="changes"><legend>Change the site first</legend>
+{% for id, name, what in [('rename','Rename','Buttons and fields get new labels'),('move','Move','Controls change place or go into a menu'),('add','Add','Pop-ups, confirmations and lookalikes appear')] %}
+<label class="toggle"><input type="checkbox" name="change" value="{{ id }}" {% if id in selected %}checked{% endif %}><span><b>{{ name }}</b>{{ what }}</span></label>{% endfor %}</fieldset>{% endmacro %}

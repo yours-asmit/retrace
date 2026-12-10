@@ -1,0 +1,14 @@
+{% extends "app_layout.html" %}{% import "macros.html" as m %}{% block title %}Run {{ run.id }} · Retrace{% endblock %}
+{% block main %}
+<h1 class="task">{{ run.template|fill(run.inputs) }}</h1>
+<p class="sub" id="sub">Starting the browser</p>
+<div class="stagegrid"><section aria-label="Browser"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>{{ run.start_url }}</span></div><img id="shot" alt="Browser during the selected step" hidden><p id="noshot">Waiting for the first page</p></div>
+<div class="answer" id="answer" hidden></div></section>
+<section aria-label="Steps"><ol class="roll" id="steps"></ol></section></div>
+<dl class="stats" id="stats" hidden></dl>
+{% if task %}<section class="panel again"><h2>Run it again</h2><form id="again">{{ m.changes(run.changes or []) }}
+<label class="check"><input type="checkbox" id="repair" checked>Let the LLM repair broken steps</label>
+<div class="row"><button class="go">Replay</button><button class="plain" type="button" id="relearn">Learn from scratch</button></div></form><p class="error" role="alert" hidden></p></section>
+{% else %}<section class="panel again"><form id="again"><input type="checkbox" id="repair" checked hidden><div class="row"><button class="go">Run again</button><button class="plain" type="button" id="relearn">Learn from scratch</button></div></form><p class="error" role="alert" hidden></p></section>{% endif %}
+{% endblock %}
+{% block scripts %}<script>window.RUN={{ run|tojson }};window.TASK_ID={{ (task.id if task else none)|tojson }}</script><script src="/static/app.js"></script><script>runPage()</script>{% endblock %}
