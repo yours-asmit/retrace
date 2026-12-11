@@ -1,0 +1,10 @@
+:root{--bg:#dfe6eb;--paper:#f7f9fa;--ink:#14181f;--mid:#4b5563;--line:#b9c4cd;--roll:#ffd23f;--roll-dark:#e8b800;--patch:#ff5436;--fixed:#8fe3ad;--ok:#0b7a3b;--ok-bg:#c9efd6;--bad:#b3230b;--bad-bg:#ffd9d0;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:750;text-wrap:balance}p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #2f4fff;outline-offset:2px;border-radius:4px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(16px,4vw,56px)}.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.02em}.logo svg{width:34px}.logo rect{fill:var(--roll)}.logo circle{fill:var(--ink)}
+.bar nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);font-weight:550}.bar nav a{text-decoration:none;white-space:nowrap}.bar nav a:not(.cta):hover{text-decoration:underline;text-underline-offset:4px}
+.cta{display:inline-block;border:0;background:var(--ink);color:#fff!important;font-weight:650;padding:14px 26px;border-radius:6px;text-decoration:none;cursor:pointer;transition:transform .12s}.cta:hover:not(:disabled){transform:translateY(-2px)}.cta:active:not(:disabled){transform:translateY(1px)}.cta.small{padding:9px 16px;font-size:16px}.cta:disabled{opacity:.35;cursor:not-allowed}
+.chrome{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--ink);color:#c8d0d8;font-size:14px}.chrome i{width:10px;height:10px;border-radius:50%;background:#56616d}.chrome span{margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.bar nav{font-size:16px;gap:16px}.bar nav a[target]{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
