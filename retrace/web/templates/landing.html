@@ -1,0 +1,39 @@
+{% extends "layout.html" %}{% block title %}Retrace: teach a browser task once{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/landing.css">{% endblock %}{% block body %}landing{% endblock %}
+{% block nav %}<a href="#how">How it works</a><a href="#changes">When pages change</a><a class="cta small" href="/app">Open the app</a>{% endblock %}
+{% block content %}<main>
+<section class="hero"><div class="pitch"><h1>Teach it once. Then it just&nbsp;plays.</h1>
+<div><p>An LLM works out your browser task the first time. Retrace records what it did and plays it back without the LLM, until the page changes and a step needs fixing.</p>
+<p class="ctas"><a class="cta" href="/app">Open the app</a><a class="ghost" href="#how">See how it works</a></p></div></div>
+<div class="player" id="player">
+<div class="window"><div class="chrome"><i></i><i></i><i></i><span>fieldgoods</span></div><div class="site"><div class="mug" aria-hidden="true"></div>
+<div><h2 id="d-title">Trail Mug</h2><p>Enamel mug that survives the fire.</p><div class="qty"><span>Quantity</span><b id="d-qty">1</b></div><span class="fake" id="d-add">Add to cart</span><span class="fake alt" id="d-go">Checkout</span></div>
+<p class="flash" id="d-flash">Order received</p><svg class="cursor" id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11-7 1-3 7z"/></svg></div></div>
+<div class="feed"><div class="track" id="track">{% for s in ['Open Trail Mug','Set quantity to 2','Click Add to cart','Click Checkout'] %}<div class="seg"><span class="label">{{ s }}</span><span class="holes" aria-hidden="true">{% for n in range(9) %}<i></i>{% endfor %}</span></div>{% endfor %}</div><div class="head" id="head" aria-hidden="true"><b></b><b></b></div></div>
+<div class="log"><p class="log-title">LLM calls</p><ol id="log"></ol></div>
+<div class="controls"><output id="readout" aria-live="polite">Ready to learn a task</output><div><button class="cta small" id="b-play">Replay it</button><button class="cta small dark" id="b-break">Rename the button</button><button class="again" id="b-learn">Start over</button></div><p class="fine">An illustration. The <a href="/app">app</a> does this in a real browser.</p></div>
+</div></section>
+
+<section class="how" id="how"><div class="lead"><h2>A script you can read</h2><p>Each step is saved with several ways to find its element, plus what the page should do next. Your inputs stay as blanks, so one recording works for any product, client or date.</p>
+<div class="fills" role="group" aria-label="Fill in the product">{% for n, name in [(1,'Trail Mug'),(4,'Wool Beanie'),(5,'Desk Lamp'),(6,'Steel Bottle')] %}<button data-name="{{ name }}" aria-pressed="false"><img src="/products/{{ n }}.jpg" width="1000" height="800" alt="" loading="lazy"><span>{{ name }}</span></button>{% endfor %}</div></div>
+<div class="bleed"><div class="strip"><p class="s-intent">Open <span class="blank">{product}</span></p><dl><dt>Find it by</dt><dd>link “<span class="blank">{product}</span>”</dd><dd>id, if it has one</dd><dd>position on the page</dd><dt>Only inside</dt><dd>the card that mentions <span class="blank">{product}</span></dd><dt>Then expect</dt><dd>/shop/product/*</dd><dd>a heading that mentions <span class="blank">{product}</span></dd></dl></div></div></section>
+
+<section class="changes" id="changes"><div class="changes-head"><h2>Pages change. The script keeps up.</h2>
+<div class="picks" role="tablist" aria-label="Kind of change">{% for id, name in [('rename','Renamed'),('move','Moved'),('add','Added')] %}<button role="tab" id="t-{{ id }}" aria-controls="p-{{ id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" {% if not loop.first %}tabindex="-1"{% endif %}>{{ name }}</button>{% endfor %}</div></div>
+{% for id, before, after, text, why in [
+('rename','A demo product page with an Add to cart button','The same page, where the button now says Put in basket','Every label on this shop changed. The one step that broke goes to the LLM with the current page, and the script learns the new name.',"The 'Add to cart' button was renamed to 'Put in basket'."),
+('move','A demo invoice page with the void form in view','The same page, with the void form inside a More actions menu','On the demo sites, most moved controls are found by name with no LLM at all. When one hides in a menu, a step to open the menu is added.','The Close out section with the Reason field is likely hidden behind the More actions menu.'),
+('add','A demo shop page','The same page, covered by a We have a new look dialog','A new pop-up gets its own step, marked “only if needed”. The same script still works on pages without it.','An informational dialog covers the page and must be dismissed first.')] %}
+<div class="case" role="tabpanel" id="p-{{ id }}" aria-labelledby="t-{{ id }}" {% if not loop.first %}hidden{% endif %}>
+<div class="compare"><img src="/static/shots/{{ id }}.jpg" width="1200" height="800" alt="{{ after }}" loading="lazy"><img class="before" src="/static/shots/{{ id }}-before.jpg" width="1200" height="800" alt="{{ before }}" loading="lazy"><span class="cap l">Recorded on</span><span class="cap r">Replayed on</span><i class="bar-x" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Compare the page before and after the change"></div>
+<div class="case-text"><p>{{ text }}</p><figure><blockquote>{{ why }}</blockquote><figcaption>Claude Opus 5.5, repairing this in a real run</figcaption></figure></div></div>{% endfor %}</section>
+
+<section class="stops"><div><h2>It would rather stop than guess</h2></div><ul><li><b>Two buttons fit?</b> It picks neither. The context has to settle it.</li><li><b>Wrong row?</b> If the step was about one invoice, only that invoice's row counts.</li><li><b>Unexpected outcome?</b> Each step is checked against what happened when it was recorded, down to which customer or product the page mentions.</li></ul></section>
+
+<section class="numbers"><h2>The numbers</h2>{% if report %}{% set s = report.summary %}
+<dl><div><dt>Correct runs, replay with repair</dt><dd>{{ s.repair.correct }}/{{ s.repair.runs }}</dd></div><div><dt>Cost per run, agent alone</dt><dd>${{ '%.4f'|format(s.agent.cost_per_run) }}</dd></div><div><dt>Cost per run with replay and repair</dt><dd>${{ '%.4f'|format(s.repair.cost_per_run) }}</dd></div><div><dt>Finished with a wrong result</dt><dd>{{ s.repair.wrong }}</dd></div></dl><p>{{ report.model }}, {{ report.tasks }} tasks on local demo sites, {{ report.date }}. Costs include learning and repairs. <a href="/app/benchmark">Full table</a></p>
+{% else %}<p class="soon"><b>Pending.</b> The benchmark covers {{ task_count }} tasks on three demo sites, and counts the first run, every repair and every wrong result. The full set hasn't been run with a real model yet, so there is nothing to claim. <a href="/app/benchmark">See how it will be measured</a></p>{% endif %}</section>
+
+<section class="end"><img src="/products/group.jpg" width="1800" height="760" alt="The demo shop's products: a speckled mug, a steel bottle, a desk lamp, and a red beanie on two notebooks" loading="lazy"><div><h2>Try it on a shop that keeps changing</h2><p>Twenty tasks are ready to run on three {{ 'demo' if public else 'local' }} sites. {% if provider.stub %}{% if public %}This live demo uses scripted answers in place of a real model.{% else %}You don't need an API key for those.{% endif %}{% endif %}</p><a class="cta" href="/app">Open the app</a></div></section>
+</main><footer class="foot"><span>{{ 'A live demo of Retrace.' if public else 'Retrace runs on your machine.' }}</span><a href="/app">App</a><a href="/app/benchmark">Benchmark</a><a href="{{ demo_url }}">Demo sites</a></footer>{% endblock %}
+{% block scripts %}<script src="/static/landing.js"></script>{% endblock %}
