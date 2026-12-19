@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!retrace
+!demo_sites
+**/__pycache__
