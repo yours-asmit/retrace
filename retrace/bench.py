@@ -124,3 +124,10 @@ def latest():
         if not report["stub"] and report["complete"] and report["tasks"] == len(TASKS):
             return report
     return None
+
+
+def published():
+    """What the site shows: the newest full benchmark, or else the small real-model trial that ships with the app."""
+    report = latest() or json.loads((config.ROOT / "retrace" / "trial.json").read_text())
+    agent, repair = report["summary"]["agent"], report["summary"]["repair"]
+    return {**report, "saved": {k: round(100 * (1 - repair[k] / agent[k])) for k in ("cost_per_run", "llm_calls", "seconds_mean")}}

@@ -68,7 +68,7 @@ A small trial with Claude Opus 5.5 on 20 December 2026: 3 tasks, 5 runs each, so
 
 Compared with the agent alone, replay with repair cost 66% less per run, made 69% fewer LLM calls and took 53% less time on average. That includes the first learning run and all 11 repairs.
 
-**This is a small sample.** The full 20-task benchmark has not been run with a real model yet, so these figures may change.
+**This is a small sample.** The full 20-task benchmark has not been run with a real model yet, so these figures may change. Every run is in [`retrace/trial.json`](retrace/trial.json), and the site shows this trial until a full benchmark replaces it.
 
 ### The full benchmark
 

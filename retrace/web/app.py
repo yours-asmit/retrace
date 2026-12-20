@@ -59,7 +59,7 @@ def render(request, name, **ctx):
 
 @app.get("/", response_class=HTMLResponse)
 def landing(request: Request):
-    return render(request, "landing.html", report=bench.latest(), task_count=len(TASKS))
+    return render(request, "landing.html", report=bench.published(), task_count=len(TASKS))
 
 
 @app.get("/app", response_class=HTMLResponse)
@@ -94,7 +94,7 @@ def script_page(request: Request, script_id: int):
 
 @app.get("/app/benchmark", response_class=HTMLResponse)
 def benchmark_page(request: Request):
-    return render(request, "benchmark.html", report=bench.latest())
+    return render(request, "benchmark.html", report=bench.published(), task_count=len(TASKS))
 
 
 # ---- API ------------------------------------------------------------------------

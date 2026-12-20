@@ -1,0 +1,790 @@
+{
+ "stub": false,
+ "complete": true,
+ "provider": "anthropic",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-20 14:34",
+ "tasks": 3,
+ "runs_per_task": 5,
+ "summary": {
+  "agent": {
+   "name": "Agent alone",
+   "runs": 15,
+   "correct": 15,
+   "wrong": 0,
+   "stopped": 0,
+   "changed_runs": 9,
+   "changed_correct": 9,
+   "cost": 0.43841600000000003,
+   "cost_per_run": 0.029227733333333335,
+   "cost_per_correct": 0.029227733333333335,
+   "llm_calls": 89,
+   "repairs": 0,
+   "seconds_mean": 6.876333333333333,
+   "seconds_median": 5.752
+  },
+  "replay": {
+   "name": "Replay alone",
+   "runs": 15,
+   "correct": 8,
+   "wrong": 0,
+   "stopped": 7,
+   "changed_runs": 9,
+   "changed_correct": 2,
+   "cost": 0.083936,
+   "cost_per_run": 0.0055957333333333335,
+   "cost_per_correct": 0.010492,
+   "llm_calls": 17,
+   "repairs": 0,
+   "seconds_mean": 1.7938666666666667,
+   "seconds_median": 0.365
+  },
+  "repair": {
+   "name": "Replay with repair",
+   "runs": 15,
+   "correct": 15,
+   "wrong": 0,
+   "stopped": 0,
+   "changed_runs": 9,
+   "changed_correct": 9,
+   "cost": 0.149216,
+   "cost_per_run": 0.009947733333333332,
+   "cost_per_correct": 0.009947733333333332,
+   "llm_calls": 28,
+   "repairs": 11,
+   "seconds_mean": 3.2566,
+   "seconds_median": 3.269
+  }
+ },
+ "rows": [
+  {
+   "task": "shop-order",
+   "arm": "agent",
+   "run": 1,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 9.761,
+   "cost": 0.043455999999999995,
+   "repairs": 0,
+   "llm_calls": 9,
+   "tokens_in": 9134,
+   "tokens_out": 346
+  },
+  {
+   "task": "shop-order",
+   "arm": "replay",
+   "run": 1,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 9.761,
+   "cost": 0.043455999999999995,
+   "repairs": 0,
+   "llm_calls": 9,
+   "tokens_in": 9134,
+   "tokens_out": 346
+  },
+  {
+   "task": "shop-order",
+   "arm": "repair",
+   "run": 1,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 9.761,
+   "cost": 0.043455999999999995,
+   "repairs": 0,
+   "llm_calls": 9,
+   "tokens_in": 9134,
+   "tokens_out": 346
+  },
+  {
+   "task": "shop-order",
+   "arm": "agent",
+   "run": 2,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 9.179,
+   "cost": 0.03918,
+   "repairs": 0,
+   "llm_calls": 8,
+   "tokens_in": 8195,
+   "tokens_out": 320
+  },
+  {
+   "task": "shop-order",
+   "arm": "agent",
+   "run": 3,
+   "changes": [
+    "rename"
+   ],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 10.896,
+   "cost": 0.04402,
+   "repairs": 0,
+   "llm_calls": 9,
+   "tokens_in": 9220,
+   "tokens_out": 357
+  },
+  {
+   "task": "shop-order",
+   "arm": "agent",
+   "run": 4,
+   "changes": [
+    "move"
+   ],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 9.929,
+   "cost": 0.03926400000000001,
+   "repairs": 0,
+   "llm_calls": 8,
+   "tokens_in": 8206,
+   "tokens_out": 322
+  },
+  {
+   "task": "shop-order",
+   "arm": "agent",
+   "run": 5,
+   "changes": [
+    "add"
+   ],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 12.497,
+   "cost": 0.053436000000000004,
+   "repairs": 0,
+   "llm_calls": 11,
+   "tokens_in": 11269,
+   "tokens_out": 418
+  },
+  {
+   "task": "shop-order",
+   "arm": "replay",
+   "run": 2,
+   "changes": [],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 0.365,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "shop-order",
+   "arm": "replay",
+   "run": 3,
+   "changes": [
+    "rename"
+   ],
+   "kind": "replay",
+   "outcome": "stopped",
+   "error": "Step 3 (Add to cart): the element is not on the page",
+   "seconds": 1.673,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "shop-order",
+   "arm": "replay",
+   "run": 4,
+   "changes": [
+    "move"
+   ],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 0.365,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "shop-order",
+   "arm": "replay",
+   "run": 5,
+   "changes": [
+    "add"
+   ],
+   "kind": "replay",
+   "outcome": "stopped",
+   "error": "Step 1 (Open Trail Mug product page): a dialog is covering the page",
+   "seconds": 0.039,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "shop-order",
+   "arm": "repair",
+   "run": 2,
+   "changes": [],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 0.391,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "shop-order",
+   "arm": "repair",
+   "run": 3,
+   "changes": [
+    "rename"
+   ],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 9.017,
+   "cost": 0.017556,
+   "repairs": 3,
+   "llm_calls": 3,
+   "tokens_in": 3364,
+   "tokens_out": 205
+  },
+  {
+   "task": "shop-order",
+   "arm": "repair",
+   "run": 4,
+   "changes": [
+    "move"
+   ],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 0.366,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "shop-order",
+   "arm": "repair",
+   "run": 5,
+   "changes": [
+    "add"
+   ],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 3.006,
+   "cost": 0.011212,
+   "repairs": 2,
+   "llm_calls": 2,
+   "tokens_in": 2043,
+   "tokens_out": 152
+  },
+  {
+   "task": "inv-void",
+   "arm": "agent",
+   "run": 1,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 4.477,
+   "cost": 0.0209,
+   "repairs": 0,
+   "llm_calls": 4,
+   "tokens_in": 4465,
+   "tokens_out": 152
+  },
+  {
+   "task": "inv-void",
+   "arm": "replay",
+   "run": 1,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 4.477,
+   "cost": 0.0209,
+   "repairs": 0,
+   "llm_calls": 4,
+   "tokens_in": 4465,
+   "tokens_out": 152
+  },
+  {
+   "task": "inv-void",
+   "arm": "repair",
+   "run": 1,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 4.477,
+   "cost": 0.0209,
+   "repairs": 0,
+   "llm_calls": 4,
+   "tokens_in": 4465,
+   "tokens_out": 152
+  },
+  {
+   "task": "inv-void",
+   "arm": "agent",
+   "run": 2,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 3.979,
+   "cost": 0.020596000000000003,
+   "repairs": 0,
+   "llm_calls": 4,
+   "tokens_in": 4414,
+   "tokens_out": 147
+  },
+  {
+   "task": "inv-void",
+   "arm": "agent",
+   "run": 3,
+   "changes": [
+    "rename"
+   ],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 4.445,
+   "cost": 0.020892,
+   "repairs": 0,
+   "llm_calls": 4,
+   "tokens_in": 4463,
+   "tokens_out": 152
+  },
+  {
+   "task": "inv-void",
+   "arm": "agent",
+   "run": 4,
+   "changes": [
+    "move"
+   ],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 5.752,
+   "cost": 0.025355999999999997,
+   "repairs": 0,
+   "llm_calls": 5,
+   "tokens_in": 5409,
+   "tokens_out": 186
+  },
+  {
+   "task": "inv-void",
+   "arm": "agent",
+   "run": 5,
+   "changes": [
+    "add"
+   ],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 7.89,
+   "cost": 0.029772,
+   "repairs": 0,
+   "llm_calls": 6,
+   "tokens_in": 6293,
+   "tokens_out": 230
+  },
+  {
+   "task": "inv-void",
+   "arm": "replay",
+   "run": 2,
+   "changes": [],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 0.25,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "inv-void",
+   "arm": "replay",
+   "run": 3,
+   "changes": [
+    "rename"
+   ],
+   "kind": "replay",
+   "outcome": "stopped",
+   "error": "Step 3 (Void the invoice): the element is not on the page",
+   "seconds": 1.7,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "inv-void",
+   "arm": "replay",
+   "run": 4,
+   "changes": [
+    "move"
+   ],
+   "kind": "replay",
+   "outcome": "stopped",
+   "error": "Step 2 (Enter void reason): the element is not on the page",
+   "seconds": 1.651,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "inv-void",
+   "arm": "replay",
+   "run": 5,
+   "changes": [
+    "add"
+   ],
+   "kind": "replay",
+   "outcome": "stopped",
+   "error": "Step 1 (Open invoice INV-1005): a dialog is covering the page",
+   "seconds": 0.046,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "inv-void",
+   "arm": "repair",
+   "run": 2,
+   "changes": [],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 0.215,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "inv-void",
+   "arm": "repair",
+   "run": 3,
+   "changes": [
+    "rename"
+   ],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 3.269,
+   "cost": 0.006776,
+   "repairs": 1,
+   "llm_calls": 1,
+   "tokens_in": 1269,
+   "tokens_out": 85
+  },
+  {
+   "task": "inv-void",
+   "arm": "repair",
+   "run": 4,
+   "changes": [
+    "move"
+   ],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 3.413,
+   "cost": 0.00634,
+   "repairs": 1,
+   "llm_calls": 1,
+   "tokens_in": 1200,
+   "tokens_out": 77
+  },
+  {
+   "task": "inv-void",
+   "arm": "repair",
+   "run": 5,
+   "changes": [
+    "add"
+   ],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 3.396,
+   "cost": 0.011352000000000001,
+   "repairs": 2,
+   "llm_calls": 2,
+   "tokens_in": 2073,
+   "tokens_out": 153
+  },
+  {
+   "task": "crm-stage",
+   "arm": "agent",
+   "run": 1,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 4.397,
+   "cost": 0.01958,
+   "repairs": 0,
+   "llm_calls": 4,
+   "tokens_in": 4205,
+   "tokens_out": 138
+  },
+  {
+   "task": "crm-stage",
+   "arm": "replay",
+   "run": 1,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 4.397,
+   "cost": 0.01958,
+   "repairs": 0,
+   "llm_calls": 4,
+   "tokens_in": 4205,
+   "tokens_out": 138
+  },
+  {
+   "task": "crm-stage",
+   "arm": "repair",
+   "run": 1,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 4.397,
+   "cost": 0.01958,
+   "repairs": 0,
+   "llm_calls": 4,
+   "tokens_in": 4205,
+   "tokens_out": 138
+  },
+  {
+   "task": "crm-stage",
+   "arm": "agent",
+   "run": 2,
+   "changes": [],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 4.311,
+   "cost": 0.019712,
+   "repairs": 0,
+   "llm_calls": 4,
+   "tokens_in": 4208,
+   "tokens_out": 144
+  },
+  {
+   "task": "crm-stage",
+   "arm": "agent",
+   "run": 3,
+   "changes": [
+    "rename"
+   ],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 4.385,
+   "cost": 0.019584,
+   "repairs": 0,
+   "llm_calls": 4,
+   "tokens_in": 4196,
+   "tokens_out": 140
+  },
+  {
+   "task": "crm-stage",
+   "arm": "agent",
+   "run": 4,
+   "changes": [
+    "move"
+   ],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 4.967,
+   "cost": 0.01866,
+   "repairs": 0,
+   "llm_calls": 4,
+   "tokens_in": 3955,
+   "tokens_out": 142
+  },
+  {
+   "task": "crm-stage",
+   "arm": "agent",
+   "run": 5,
+   "changes": [
+    "add"
+   ],
+   "kind": "learn",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 6.28,
+   "cost": 0.024008,
+   "repairs": 0,
+   "llm_calls": 5,
+   "tokens_in": 5102,
+   "tokens_out": 180
+  },
+  {
+   "task": "crm-stage",
+   "arm": "replay",
+   "run": 2,
+   "changes": [],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 0.213,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "crm-stage",
+   "arm": "replay",
+   "run": 3,
+   "changes": [
+    "rename"
+   ],
+   "kind": "replay",
+   "outcome": "stopped",
+   "error": "Step 3 (Update deal stage): the element is not on the page",
+   "seconds": 1.713,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "crm-stage",
+   "arm": "replay",
+   "run": 4,
+   "changes": [
+    "move"
+   ],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 0.212,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "crm-stage",
+   "arm": "replay",
+   "run": 5,
+   "changes": [
+    "add"
+   ],
+   "kind": "replay",
+   "outcome": "stopped",
+   "error": "Step 1 (Open Omar Reyes contact): a dialog is covering the page",
+   "seconds": 0.046,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "crm-stage",
+   "arm": "repair",
+   "run": 2,
+   "changes": [],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 0.25,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "crm-stage",
+   "arm": "repair",
+   "run": 3,
+   "changes": [
+    "rename"
+   ],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 4.612,
+   "cost": 0.006612,
+   "repairs": 1,
+   "llm_calls": 1,
+   "tokens_in": 1248,
+   "tokens_out": 81
+  },
+  {
+   "task": "crm-stage",
+   "arm": "repair",
+   "run": 4,
+   "changes": [
+    "move"
+   ],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 0.224,
+   "cost": 0.0,
+   "repairs": 0,
+   "llm_calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "task": "crm-stage",
+   "arm": "repair",
+   "run": 5,
+   "changes": [
+    "add"
+   ],
+   "kind": "replay",
+   "outcome": "correct",
+   "error": null,
+   "seconds": 2.055,
+   "cost": 0.005432,
+   "repairs": 1,
+   "llm_calls": 1,
+   "tokens_in": 1013,
+   "tokens_out": 69
+  }
+ ]
+}

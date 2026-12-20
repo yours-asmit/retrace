@@ -91,16 +91,25 @@ def web():
     return TestClient(app)
 
 
-def test_pages_label_the_stub_and_show_no_numbers(web):
+def test_pages_label_the_stub_and_the_small_trial(web):
     assert "Demo mode" in web.get("/app").text
-    assert "Pending." in web.get("/").text and "Pending." in web.get("/app/benchmark").text
+    for page in ("/", "/app/benchmark"):
+        text = web.get(page).text
+        assert "This is a small trial" in text and "15/15" in text and "$0.0099" in text
+
+
+def test_the_published_trial_matches_its_own_runs():
+    report = bench.published()
+    assert not report["stub"] and report["complete"]
+    assert bench.summarise(report["rows"]) == report["summary"]
+    assert report["saved"] == {"cost_per_run": 66, "llm_calls": 69, "seconds_mean": 53}
 
 
 def test_stub_benchmark_is_never_shown_as_a_result(web):
     from retrace.tasks import TASKS
     path = config.RESULTS / "benchmark-19990101-000000.json"
     path.write_text(json.dumps({"stub": True, "complete": True, "tasks": len(TASKS)}))
-    assert bench.latest() is None
+    assert bench.latest() is None and not bench.published()["stub"]
     path.unlink()
 
 
