@@ -56,7 +56,21 @@ The container has no API key, so it uses the scripted stub and says so. If you a
 
 ## Benchmark
 
-**Status: pending. The full benchmark has not been run with a real model yet, so there are no results to quote.** A three-task trial has been run, but it is too small to count.
+### Trial results
+
+A small trial with Claude Opus 5.5 on 20 December 2026: 3 tasks, 5 runs each, so 15 runs per method and 45 in all. In 9 of each 15 runs, the page had changed.
+
+| | Correct | Finished but wrong | Stopped | Correct on changed pages | Cost per run | Mean time | LLM calls |
+|---|---|---|---|---|---|---|---|
+| Agent alone | 15/15 | 0 | 0 | 9/9 | $0.0292 | 6.88s | 89 |
+| Replay alone | 8/15 | 0 | 7 | 2/9 | $0.0056 | 1.79s | 17 |
+| Replay with repair | 15/15 | 0 | 0 | 9/9 | $0.0099 | 3.26s | 28 |
+
+Compared with the agent alone, replay with repair cost 66% less per run, made 69% fewer LLM calls and took 53% less time on average. That includes the first learning run and all 11 repairs.
+
+**This is a small sample.** The full 20-task benchmark has not been run with a real model yet, so these figures may change.
+
+### The full benchmark
 
 ```bash
 ./retrace.sh bench
